@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mostafa Mohamed</title>
-  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.png" />
+  <link rel="icon" type="image/webp" href="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.webp" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://i.ytimg.com" />
+  <link rel="preload" as="image" type="image/webp" href="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/profail_imag.webp" fetchpriority="high" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,6 +61,14 @@
       overflow-x: clip;
       scrollbar-width: thin;
       scrollbar-color: #7C8B9B #090A0C;
+      scroll-behavior: smooth;
+    }
+
+    /* Global smooth transitions for interactive elements */
+    a, button, [onclick] {
+      transition-property: color, background-color, border-color, box-shadow, transform, opacity, filter;
+      transition-duration: 0.35s;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body {
@@ -138,6 +149,82 @@
 
     .nav-link:hover {
       transform: translateY(-1px);
+    }
+
+    /* Side Dock (fixed social bar, visible on every scroll position until the contact section) */
+    #side-dock {
+      position: fixed;
+      left: 1.25rem;
+      top: 50%;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(15, 18, 21, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(154, 168, 182, 0.18);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.45);
+      transform: translateY(-50%);
+      opacity: 1;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #side-dock.is-hidden {
+      opacity: 0;
+      transform: translate(-150%, -50%);
+      pointer-events: none;
+    }
+
+    .dock-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #C2CDD8;
+      background: rgba(21, 26, 30, 0.85);
+      border: 1px solid rgba(154, 168, 182, 0.22);
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .dock-link:hover {
+      background: linear-gradient(135deg, #9AA8B6 0%, #C2CDD8 100%);
+      color: #090A0C;
+      border-color: rgba(237, 241, 245, 0.45);
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 12px 28px rgba(154, 168, 182, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .dock-link.dock-wa {
+      border-color: rgba(154, 168, 182, 0.6);
+      color: #9AA8B6;
+      animation: dockPulse 2.2s ease-out infinite;
+    }
+
+    .dock-link.dock-wa:hover {
+      animation: none;
+    }
+
+    @keyframes dockPulse {
+      0% { box-shadow: 0 0 0 0 rgba(154, 168, 182, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(154, 168, 182, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(154, 168, 182, 0); }
+    }
+
+    @media (max-width: 640px) {
+      #side-dock { left: 0.5rem; gap: 0.6rem; padding: 0.7rem 0.45rem; }
+      .dock-link { width: 38px; height: 38px; font-size: 0.72rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dock-link.dock-wa { animation: none; }
     }
 
     /* Interactive 3D Mouse-Move Portrait */
@@ -269,6 +356,13 @@
 
     .modal-animate { animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
+    @keyframes backdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .backdrop-anim { animation: backdropIn 0.35s ease forwards; }
+
     @keyframes galleryItemIn {
       0% { opacity: 0; transform: translateY(16px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -381,6 +475,42 @@
       filter: brightness(1.06);
       box-shadow: 0 12px 28px rgba(154, 168, 182, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
+
+    /* Lazy-loaded images: skeleton shimmer + fade-in */
+    .skeleton {
+      background-image: linear-gradient(110deg, rgba(154,168,182,0) 30%, rgba(154,168,182,0.09) 50%, rgba(154,168,182,0) 70%);
+      background-size: 200% 100%;
+      animation: skeletonShift 1.5s linear infinite;
+    }
+    @keyframes skeletonShift { to { background-position: -200% 0; } }
+    .img-fade { opacity: 0; transition: opacity 0.55s ease; }
+    .img-fade.is-loaded { opacity: 1; }
+    .img-fade.blur-2xl.is-loaded { opacity: 0.5; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .skeleton { animation: none; }
+      .img-fade { transition: none; }
+    }
+
+    /* Responsive video stage (phone / tablet / desktop, portrait or landscape) */
+    .stage-landscape {
+      width: min(100%, calc((100vh - 12rem) * 16 / 9));
+      min-width: min(100%, 260px);
+      margin-inline: auto;
+      aspect-ratio: 16 / 9;
+    }
+    .stage-short {
+      width: 100%;
+      height: clamp(260px, calc(100vh - 12rem), 560px);
+    }
+    @supports (height: 100svh) {
+      .stage-landscape { width: min(100%, calc((100svh - 12rem) * 16 / 9)); }
+      .stage-short { height: clamp(260px, calc(100svh - 12rem), 560px); }
+    }
+    @media (max-height: 520px) {
+      .stage-landscape { width: min(100%, calc((100vh - 6rem) * 16 / 9)); }
+      .stage-short { height: clamp(220px, calc(100vh - 6rem), 560px); }
+    }
   </style>
 </head>
 <body class="text-[#EDF1F5] antialiased selection:bg-emerald-500 selection:text-obsidian-950 relative">
@@ -417,13 +547,25 @@
     <span id="toast-msg"></span>
   </div>
 
+  <!-- Side Dock: fixed social bar on every scroll position, hidden once the contact section is reached -->
+  <aside id="side-dock" aria-label="Social links">
+    <a href="https://wa.me/201501044116" target="_blank" rel="noopener noreferrer" class="dock-link dock-wa" title="WhatsApp" aria-label="WhatsApp">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+    </a>
+    <a href="mailto:contacts.mostafamohamed@gmail.com" class="dock-link" title="Email" aria-label="Email">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/mostafa-mohamed-98b03822a" target="_blank" rel="noopener noreferrer" class="dock-link" title="LinkedIn" aria-label="LinkedIn">in</a>
+    <a href="https://www.behance.net/mostafamohamed272" target="_blank" rel="noopener noreferrer" class="dock-link" title="Behance" aria-label="Behance">Bē</a>
+  </aside>
+
   <!-- Top Sticky Navigation -->
   <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 pt-4 pb-2 pointer-events-none">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
       <!-- Brand Logo (Right in RTL) -->
       <a href="#hero" data-smooth-nav="#hero" class="pointer-events-auto flex items-center gap-3 group">
         <div class="w-11 h-11 rounded-2xl border border-emerald-400/40 bg-obsidian-850/90 p-1.5 flex items-center justify-center shadow-lg group-hover:border-emerald-400 group-hover:rotate-3 transition duration-300">
-          <img src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.png" alt="Mostafa Mohamed Logo" class="w-full h-full object-contain" />
+          <img src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.webp" alt="Mostafa Mohamed Logo" class="w-full h-full object-contain" />
         </div>
         <div class="leading-tight text-start">
           <div class="text-sm sm:text-base font-extrabold text-emerald-300" data-i18n="brandFirst">مصطفى</div>
@@ -456,11 +598,11 @@
   </header>
 
   <!-- Mobile / Fullscreen Drawer Menu -->
-  <div id="drawer-menu" class="fixed inset-0 z-50 hidden bg-obsidian-950/95 backdrop-blur-xl flex-col justify-between p-6 sm:p-10">
+  <div id="drawer-menu" class="fixed inset-0 z-50 hidden bg-obsidian-950/95 backdrop-blur-xl flex-col justify-between p-6 sm:p-10 backdrop-anim">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl border border-emerald-400/35 bg-obsidian-850 p-1.5 flex items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.png" alt="Mostafa Mohamed Logo" class="w-full h-full object-contain" />
+          <img src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.webp" alt="Mostafa Mohamed Logo" class="w-full h-full object-contain" />
         </div>
         <span class="text-lg font-extrabold text-emerald-400" data-i18n="brandFull">مصطفى محمد</span>
       </div>
@@ -507,14 +649,6 @@
             <span data-i18n="ctaWorks">استكشف أعمالي</span>
             <span>←</span>
           </a>
-          <a href="https://wa.me/201501044116" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-obsidian-850/80 hover:border-emerald-400 hover:bg-emerald-500/10 text-sm font-bold text-ivory px-6 py-3.5 transition" data-i18n="ctaWhatsapp">
-            تواصل واتساب
-          </a>
-          <div class="flex items-center gap-2 ms-1">
-            <a href="https://www.behance.net/mostafamohamed272" target="_blank" rel="noopener noreferrer" class="icon-tile w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold" title="Behance">Bē</a>
-            <a href="https://www.linkedin.com/in/mostafa-mohamed-98b03822a" target="_blank" rel="noopener noreferrer" class="icon-tile w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold" title="LinkedIn">in</a>
-            <a href="mailto:contacts.mostafamohamed@gmail.com" class="icon-tile w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold" title="Email">@</a>
-          </div>
         </div>
       </div>
 
@@ -525,12 +659,18 @@
             <!-- Outer ring + main circular backdrop behind the portrait -->
             <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[97%] aspect-square rounded-full z-0 border border-emerald-400/10"></div>
             <div aria-hidden="true" class="pointer-events-none absolute top-[4%] left-1/2 -translate-x-1/2 h-[88%] aspect-square rounded-full z-0 border border-emerald-400/25 shadow-[0_0_90px_rgba(142,154,166,0.2)]" style="background: radial-gradient(circle at 50% 38%, rgba(142, 154, 166, 0.24) 0%, rgba(21, 27, 33, 0.96) 68%, rgba(9, 10, 12, 0.98) 100%);"></div>
-            <img
-              id="hero-portrait-img"
-              src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/profail_imag.png"
-              alt="مصطفى محمد - مصمم موشن جرافيك ومونتير فيديو"
-              class="relative z-10 h-full w-auto max-w-full object-contain object-bottom portrait-fade select-none drop-shadow-[0_24px_38px_rgba(0,0,0,0.45)]"
-            />
+            <div class="relative z-10 h-full w-full portrait-fade drop-shadow-[0_24px_38px_rgba(0,0,0,0.45)]">
+              <img id="portrait-lqip" aria-hidden="true" alt="" src="data:image/webp;base64,UklGRrwDAABXRUJQVlA4WAoAAAAQAAAAKQAAJwAAQUxQSOABAAABoHNr27E9ntB5I7Zt27btVDarfGWSyrZtlLZTOZ1tczzz3jiL53m/97knIiYACUoNQAv8DyWAfBKQ4STqbrn/4eGqEhChJIb+yeizakKGkaifYsp59x9vyEAaG5hi1LAXVBAhb3kb55dChxDAO7o4LgoDsSXlmWZEEImKZBrH2ZABFNo5x3TPBQJKVCF9nLU3IAIA6PPW+5gUt0EHUThAE/FcWUaKIFrNiXG8CwiEEbNiLAerHAgqciMrxrExtBbJCQ3k2uVtxJ9sAUDJZIQGCky5R8+0lyaXA4QSGQkNFMx6TnrGW5I/97YFIDMQQM6sF6R1zKa1JK+Nyw+ZLYECM++SxjFDbz35vCNkNoRSJ0nrmKQ1/L2OkOkU5vJfx6RTPAWVRqLqf9YzeecaQMZprKZhQMPF0DECuV55F8LyOkSMRB3PoJ7fC0NEFDrSBaFnY8iIxgSaMIYzoON2hTsAFRG4QxfG8XEOABAo9pM+OU+S3jWCBBQG0TKs5+9lIACJ2n95T3qThOOdL/T0bAYZqWLpPZ8dpc3McNk1OloOh440p6flueHJTN5CQ8OZEYWudDTcVpM+iSFTY1bFDaOl4cSxNJlZ9q1HR8MjUIDGDBo6NjxMm5ljd/GWzvEOBABWUDggtgEAALAJAJ0BKioAKAA+wU6jTKejoyIqtV1Q8BgJZgDCO/9A3G66VVGgrilVE3DyzLIqGvWVaHyazdA9RrCf8acCNagpu/dLk9Izdv0yxGgBUXAYsY8fid/AAP78qQubJfyVu5uJqhIWjwoOK1fAYqgGpvcf9HiCCLBhqlw04Z+lzTPzFuDwg7V78x5K/YVEgJFH2jrS9/BQ8qRuwyHeIbzeedXVt8TUYGXnueM898s33jAf4wy+v5AsSeC0+EE3JlQdG1NDxD/UUvTz8B/0LWvLTAAlf8AF8MIJYhutfo3Z6hgVM9ExI4ESjsFF9yM2S/u34A+Pvc9ri79foiD2timDTGZZAZURZaD7p6Njh37Cpu1pGYzG3IYb0eY+rrLEBl3zG9W6ovO8mClKW5o6jZKRg5mm3ZMi/qfN1Kh5OIbEdbUhbWNX8NBNLd9yN6EmF0kCHq+OfKYKHbav+4jkPoWz/ePuN2MnAbOTqki+4Ci+aZUSrlawssJNxLPXFyXkkPRkvbp2mpS3LbpdkGqceXB0C+3A4A5mYJ7uHJEbCjChnLPkWN4uiecWyX9fpze/ctsyzewn5aqAAA==" class="absolute inset-0 w-full h-full object-contain object-bottom select-none transition-opacity duration-700" style="filter: blur(14px);" />
+              <img
+                id="hero-portrait-img"
+                src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/profail_imag.webp"
+                width="1024" height="976"
+                fetchpriority="high" decoding="async"
+                alt="مصطفى محمد - مصمم موشن جرافيك ومونتير فيديو"
+                onload="portraitLoaded(this)"
+                class="absolute inset-0 w-full h-full object-contain object-bottom select-none img-fade"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -926,7 +1066,7 @@
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl border border-emerald-400/40 bg-obsidian-850 p-1.5 flex items-center justify-center">
-          <img src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.png" alt="Mostafa Mohamed Logo" class="w-full h-full object-contain" />
+          <img src="https://cdn.jsdelivr.net/gh/M-Muhamed/Info@main/logo.webp" alt="Mostafa Mohamed Logo" class="w-full h-full object-contain" />
         </div>
         <span class="text-sm font-bold text-ivory/80" dir="ltr">© 2026 Mostafa Mohamed</span>
       </div>
@@ -952,13 +1092,13 @@
   </button>
 
   <!-- Project Preview Modal (single video or full project page) -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-obsidian-950/90 backdrop-blur-md p-4 overflow-y-auto">
-    <div id="project-modal-box" class="relative w-full max-w-3xl m-auto rounded-3xl border border-emerald-400/30 bg-obsidian-850 p-5 sm:p-8 shadow-2xl space-y-5">
-      <div class="flex items-center justify-between gap-3">
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-obsidian-950/90 backdrop-blur-md p-2 sm:p-4 overflow-y-auto overscroll-contain backdrop-anim">
+    <div id="project-modal-box" class="relative w-full max-w-3xl m-auto rounded-3xl border border-emerald-400/30 bg-obsidian-850 p-4 sm:p-8 shadow-2xl space-y-4 sm:space-y-5">
+      <div class="sticky top-0 z-30 flex items-center justify-between gap-3 bg-obsidian-850/95 backdrop-blur-sm pb-1">
         <span id="modal-cat-top" class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-bold text-emerald-300"></span>
         <button id="modal-close" type="button" aria-label="Close" class="ms-auto w-9 h-9 rounded-full border border-emerald-400/25 flex items-center justify-center text-ivory hover:border-emerald-400">✕</button>
       </div>
-      <div id="modal-stage" class="relative aspect-video rounded-2xl overflow-hidden border border-emerald-400/20 bg-obsidian-950"></div>
+      <div id="modal-stage" class="skeleton stage-landscape relative rounded-2xl overflow-hidden border border-emerald-400/20 bg-obsidian-950"></div>
       <a id="modal-yt" href="#" target="_blank" rel="noopener noreferrer" class="hidden self-start items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-ivory transition"></a>
       <div id="modal-strip" class="hidden items-center gap-3 overflow-x-auto pb-1"></div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -976,7 +1116,7 @@
   </div>
 
   <!-- All Works Gallery Modal -->
-  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/92 backdrop-blur-md p-4 overflow-y-auto">
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/92 backdrop-blur-md p-2 sm:p-4 overflow-y-auto overscroll-contain backdrop-anim">
     <div id="gallery-modal-box" class="relative w-full max-w-5xl rounded-3xl border border-emerald-400/30 bg-obsidian-850 p-6 sm:p-8 shadow-2xl my-8 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <h3 class="font-display-ar font-bold text-3xl text-emerald-400" data-i18n="allWorksHeading">كل الأعمال</h3>
@@ -1101,7 +1241,6 @@
         heroRole: 'مصمم موشن جرافيك ومونتير فيديو',
         heroBio: 'أصمّم تجارب بصرية وموشن جرافيك 2D ومونتاج احترافي يمنح علامتك التجارية صوتًا وحضورًا لا يُنسى في السوق المصري والخليجي.',
         ctaWorks: 'استكشف أعمالي',
-        ctaWhatsapp: 'تواصل واتساب',
         contactBadge: 'تواصل مباشر • متاح للمشاريع الجديدة',
         contactFastReply: 'رد سريع خلال ساعات',
         contactRegion: 'مصر والخليج العربي',
@@ -1162,7 +1301,6 @@
         heroRole: '2D Motion Graphics Designer & Video Editor',
         heroBio: 'Crafting 2D motion graphics, character animation, and sharp video edits that give your brand an unforgettable voice across Egypt and the Gulf.',
         ctaWorks: 'Explore My Work',
-        ctaWhatsapp: 'WhatsApp Me',
         contactBadge: 'Direct Contact • Open for Projects',
         contactFastReply: 'Fast Reply Within Hours',
         contactRegion: 'Egypt & Gulf Region',
@@ -1211,6 +1349,71 @@
       }
     };
 
+
+    function portraitLoaded(img) {
+      img.classList.add('is-loaded');
+      const lqip = document.getElementById('portrait-lqip');
+      if (lqip) lqip.style.opacity = '0';
+    }
+
+    /* Smooth, inertial mouse-wheel scrolling (desktop only; touch keeps native momentum) */
+    function initSmoothWheel() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+
+      let target = window.scrollY;
+      let current = target;
+      let gliding = false;
+      let rafId = 0;
+      let lastTs = 0;
+
+      const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      function frame(ts) {
+        const dt = Math.min(48, ts - (lastTs || ts));
+        lastTs = ts;
+        const k = 1 - Math.exp(-dt / 105);
+        const diff = target - current;
+        if (Math.abs(diff) < 0.4) {
+          current = target;
+          window.scrollTo(0, current);
+          gliding = false;
+          lastTs = 0;
+          return;
+        }
+        current += diff * k;
+        window.scrollTo(0, current);
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function stopGlide() {
+        if (!gliding) return;
+        cancelAnimationFrame(rafId);
+        gliding = false;
+        lastTs = 0;
+        current = target = window.scrollY;
+      }
+
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        // Let open modals / the drawer scroll natively
+        if (e.target.closest && e.target.closest('#project-modal, #gallery-modal, #drawer-menu')) return;
+        e.preventDefault();
+        if (!gliding) { current = window.scrollY; target = current; }
+        const unit = e.deltaMode === 1 ? 34 : (e.deltaMode === 2 ? window.innerHeight : 1);
+        target = Math.max(0, Math.min(maxScroll(), target + e.deltaY * unit));
+        if (!gliding) {
+          gliding = true;
+          rafId = requestAnimationFrame(frame);
+        }
+      }, { passive: false });
+
+      // Anything else that scrolls the page (scrollbar drag, keyboard, nav click) takes over from the glide
+      window.addEventListener('pointerdown', stopGlide, { passive: true });
+      window.addEventListener('keydown', stopGlide, { passive: true });
+      window.addEventListener('scroll', () => { if (!gliding) { current = target = window.scrollY; } }, { passive: true });
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1262,24 +1465,26 @@
     }
 
     function thumbCheck(img) {
-      if (img.naturalWidth && img.naturalWidth <= 200) thumbFallback(img);
+      if (img.naturalWidth && img.naturalWidth <= 200 && img.dataset.fb !== '1') { thumbFallback(img); return; }
+      img.classList.add('is-loaded');
     }
 
-    function thumbImg(v, cls, alt = '') {
-      return `<img src="${thumbUrl(v.id)}" data-vid="${v.id}" alt="${alt}" onerror="thumbFallback(this)" onload="thumbCheck(this)" class="${cls}" />`;
+    // eager = images already on screen (modal); everything else loads lazily.
+    function thumbImg(v, cls, alt = '', eager = false) {
+      return `<img src="${thumbUrl(v.id)}" data-vid="${v.id}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="thumbFallback(this)" onload="thumbCheck(this)" class="img-fade ${cls}" />`;
     }
 
     // Landscape videos fill the frame; vertical (Shorts) are centred over a blurred copy of their own cover.
-    function thumbFrame(v, alt = '') {
+    function thumbFrame(v, alt = '', eager = false) {
       if (v.short) {
         return `
-          ${thumbImg(v, 'absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-50', '')}
+          ${thumbImg(v, 'absolute inset-0 w-full h-full object-cover scale-125 blur-2xl', '', eager)}
           <div class="absolute inset-0 bg-obsidian-950/55"></div>
           <div class="absolute inset-0 flex items-center justify-center">
-            ${thumbImg(v, 'h-full aspect-[9/16] object-cover', alt)}
+            ${thumbImg(v, 'h-full aspect-[9/16] object-cover', alt, eager)}
           </div>`;
       }
-      return thumbImg(v, 'absolute inset-0 w-full h-full object-cover', alt);
+      return thumbImg(v, 'absolute inset-0 w-full h-full object-cover', alt, eager);
     }
 
     function videosLabel(n) {
@@ -1302,7 +1507,7 @@
       const client = projClient(item);
       return `
         <div class="${span} ${animClass}">
-          <div onclick="openProjectModal('${item.id}')" class="cursor-pointer relative aspect-video rounded-2xl overflow-hidden bg-obsidian-850 ${isCenter ? 'carousel-card-active border border-emerald-400/35' : 'carousel-card-side border border-emerald-400/15'}">
+          <div onclick="openProjectModal('${item.id}')" class="skeleton cursor-pointer relative aspect-video rounded-2xl overflow-hidden bg-obsidian-850 ${isCenter ? 'carousel-card-active border border-emerald-400/35' : 'carousel-card-side border border-emerald-400/15'}">
             ${thumbFrame(item.videos[0], title)}
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-obsidian-950/15 to-transparent"></div>
             ${multiBadge(item)}
@@ -1412,6 +1617,7 @@
         const slot = document.getElementById('yt-player');
         if (!slot) return;
         let started = false;
+        let lastState = null;
         if (!ok) {
           // API blocked: plain embed + fallback link after a delay
           slot.outerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full border-0"></iframe>`;
@@ -1425,11 +1631,11 @@
           playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
           events: {
             onReady: (e) => { try { e.target.playVideo(); } catch (err) {} },
-            onStateChange: (e) => { if (e.data === 1) started = true; },
+            onStateChange: (e) => { lastState = e.data; if (e.data === 1) started = true; },
             onError: (e) => showYTFallback(token, e.data)
           }
         });
-        setTimeout(() => { if (token === stageToken && !started) showYTFallback(token, 'timeout'); }, 9000);
+        setTimeout(() => { if (token === stageToken && !started && (lastState === null || lastState === 3)) showYTFallback(token, 'timeout'); }, 9000);
       });
     }
 
@@ -1442,11 +1648,10 @@
       destroyYTPlayer();
       document.getElementById('modal-yt').href = `https://www.youtube.com/watch?v=${v.id}`;
       const stage = document.getElementById('modal-stage');
-      stage.className = 'relative rounded-2xl overflow-hidden border border-emerald-400/20 bg-obsidian-950 ' + (v.short ? 'h-[min(62vh,520px)]' : 'aspect-video');
-      const allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+      stage.className = 'skeleton relative rounded-2xl overflow-hidden border border-emerald-400/20 bg-obsidian-950 ' + (v.short ? 'stage-short' : 'stage-landscape');
       if (modalState.playing) {
         const watch = `https://www.youtube.com/watch?v=${v.id}`;
-        stage.innerHTML = thumbFrame(v, title) + `
+        stage.innerHTML = thumbFrame(v, title, true) + `
           <div class="absolute inset-0 ${v.short ? 'flex items-center justify-center' : ''}">
             <div class="${v.short ? 'h-full aspect-[9/16]' : 'w-full h-full'} bg-obsidian-950"><div id="yt-player"></div></div>
           </div>
@@ -1456,7 +1661,7 @@
           </div>`;
         mountYTPlayer(v, token);
       } else {
-        stage.innerHTML = thumbFrame(v, title) + `
+        stage.innerHTML = thumbFrame(v, title, true) + `
           <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/70 via-transparent to-transparent"></div>
           <button type="button" onclick="selectModalVideo(${modalState.idx})" aria-label="Play" class="absolute inset-0 flex items-center justify-center">
             <span class="w-16 h-16 rounded-full bg-obsidian-950/75 border border-emerald-400/60 text-emerald-300 flex items-center justify-center play-btn-glow">
@@ -1478,8 +1683,8 @@
       strip.innerHTML = p.videos.map((v, i) => {
         const active = i === modalState.idx;
         return `
-          <button type="button" onclick="selectModalVideo(${i})" aria-label="${i + 1}" class="relative shrink-0 overflow-hidden rounded-xl bg-obsidian-950 transition ${v.short ? 'h-28 aspect-[9/16]' : 'h-20 aspect-video'} ${active ? 'border-2 border-emerald-400 opacity-100' : 'border border-emerald-400/25 opacity-60 hover:opacity-100'}">
-            ${thumbImg(v, 'absolute inset-0 w-full h-full object-cover', '')}
+          <button type="button" onclick="selectModalVideo(${i})" aria-label="${i + 1}" class="skeleton relative shrink-0 overflow-hidden rounded-xl bg-obsidian-950 transition ${v.short ? 'h-28 aspect-[9/16]' : 'h-20 aspect-video'} ${active ? 'border-2 border-emerald-400 opacity-100' : 'border border-emerald-400/25 opacity-60 hover:opacity-100'}">
+            ${thumbImg(v, 'absolute inset-0 w-full h-full object-cover', '', true)}
             <span class="absolute bottom-1.5 start-1.5 w-5 h-5 rounded-full bg-obsidian-950/85 text-[10px] font-extrabold text-emerald-300 flex items-center justify-center">${i + 1}</span>
           </button>`;
       }).join('');
@@ -1550,7 +1755,7 @@
       const list = cat === 'all' ? projects : projects.filter(p => p.cat === cat);
       document.getElementById('gallery-grid').innerHTML = list.map((item, i) => `
         <div onclick="closeGalleryModal(); openProjectModal('${item.id}')" style="animation-delay: ${i * 55}ms" class="gallery-item-anim cursor-pointer group rounded-2xl overflow-hidden border border-emerald-400/20 bg-obsidian-900 hover:border-emerald-400 transition">
-          <div class="relative aspect-video overflow-hidden bg-obsidian-950">
+          <div class="skeleton relative aspect-video overflow-hidden bg-obsidian-950">
             <div class="absolute inset-0 transition duration-300 group-hover:scale-105">${thumbFrame(item.videos[0], projTitle(item))}</div>
             ${multiBadge(item)}
           </div>
@@ -1636,6 +1841,15 @@
       sections.forEach(s => observer.observe(s));
     }
 
+    /* Hide the side dock once the scroll reaches the contact section (and stays hidden to the end) */
+    function updateSideDock() {
+      const dock = document.getElementById('side-dock');
+      const contact = document.getElementById('contact');
+      if (!dock || !contact) return;
+      const hide = contact.getBoundingClientRect().top < window.innerHeight * 0.5;
+      dock.classList.toggle('is-hidden', hide);
+    }
+
     function handleScroll() {
       const scrollY = window.scrollY;
       const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
@@ -1677,14 +1891,20 @@
         if (el && el.getBoundingClientRect().top <= 200) currentId = id;
       }
       if (currentId !== activeNavId) updateNavIndicator(currentId);
+
+      updateSideDock();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       renderCarousel();
       initPortraitMouseAnimation();
+      initSmoothWheel();
+      const heroImg = document.getElementById('hero-portrait-img');
+      if (heroImg && heroImg.complete && heroImg.naturalWidth) portraitLoaded(heroImg);
       initSectionReveal();
       updateNavIndicator('hero');
-      window.addEventListener('resize', () => updateNavIndicator(activeNavId));
+      updateSideDock();
+      window.addEventListener('resize', () => { updateNavIndicator(activeNavId); updateSideDock(); });
 
       document.querySelectorAll('[data-smooth-nav]').forEach(el => {
         el.addEventListener('click', (e) => {
