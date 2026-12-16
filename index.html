@@ -71,6 +71,30 @@
       transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Custom arrow cursor (brand silver) */
+    *, *::before, *::after {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpath d='M4.2 3.6 L19.4 10.6 L13.4 12.4 L10.4 20 Z' fill='%2397A6B4' stroke='%2397A6B4' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+    }
+
+    /* Soft click ripple */
+    .click-ripple {
+      position: fixed;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 70;
+      border: 1.5px solid rgba(194, 205, 216, 0.7);
+      background: radial-gradient(circle, rgba(154, 168, 182, 0.28) 0%, rgba(154, 168, 182, 0) 70%);
+      animation: clickRipple 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes clickRipple {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
     body {
       background: linear-gradient(160deg, #090A0C 0%, #161D23 35%, #1F272E 68%, #090A0C 100%);
       background-attachment: fixed;
@@ -223,10 +247,6 @@
       .dock-link { width: 38px; height: 38px; font-size: 0.72rem; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .dock-link.dock-wa { animation: none; }
-    }
-
     /* Interactive 3D Mouse-Move Portrait */
     .portrait-stage {
       perspective: 1100px;
@@ -273,6 +293,33 @@
       transform: translateY(-6px);
       border-color: rgba(154, 168, 182, 0.45);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 28px rgba(142, 154, 166, 0.1);
+    }
+
+    /* Testimonial cards */
+    .testi-card {
+      background: rgba(18, 23, 28, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(154, 168, 182, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(154, 168, 182, 0.45);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 28px rgba(142, 154, 166, 0.1);
+    }
+
+    .testi-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #090A0C;
+      background: linear-gradient(135deg, #9AA8B6 0%, #C2CDD8 100%);
     }
 
     /* Dynamic Carousel Animations */
@@ -490,6 +537,9 @@
       html { scroll-behavior: auto; }
       .skeleton { animation: none; }
       .img-fade { transition: none; }
+      .click-ripple { animation: none; opacity: 0; }
+      .testi-card:hover { transform: none; }
+      .dock-link.dock-wa { animation: none; }
     }
 
     /* Responsive video stage (phone / tablet / desktop, portrait or landscape) */
@@ -579,6 +629,7 @@
         <a href="#hero" data-smooth-nav="#hero" data-section="hero" class="nav-link rounded-full px-4 py-1.5 text-sm font-bold text-obsidian-950" data-i18n="navHome">الرئيسية</a>
         <a href="#works" data-smooth-nav="#works" data-section="works" class="nav-link rounded-full px-4 py-1.5 text-sm font-bold text-ivory/80 hover:text-emerald-300" data-i18n="navWorks">أعمالي</a>
         <a href="#clients" data-smooth-nav="#clients" data-section="clients" class="nav-link rounded-full px-4 py-1.5 text-sm font-bold text-ivory/80 hover:text-emerald-300" data-i18n="navClients">عملائي</a>
+        <a href="#testimonials" data-smooth-nav="#testimonials" data-section="testimonials" class="nav-link rounded-full px-4 py-1.5 text-sm font-bold text-ivory/80 hover:text-emerald-300" data-i18n="navTestimonials">آراء العملاء</a>
         <a href="#about" data-smooth-nav="#about" data-section="about" class="nav-link rounded-full px-4 py-1.5 text-sm font-bold text-ivory/80 hover:text-emerald-300" data-i18n="navAbout">عني</a>
         <a href="#contact" data-smooth-nav="#contact" data-section="contact" class="nav-link rounded-full px-4 py-1.5 text-sm font-bold text-ivory/80 hover:text-emerald-300" data-i18n="navContact">تواصل معي</a>
       </nav>
@@ -616,6 +667,7 @@
       <a href="#hero" data-smooth-nav="#hero" class="drawer-link text-3xl sm:text-4xl font-display-ar font-bold hover:text-emerald-400 transition" data-i18n="navHome">الرئيسية</a>
       <a href="#works" data-smooth-nav="#works" class="drawer-link text-3xl sm:text-4xl font-display-ar font-bold hover:text-emerald-400 transition" data-i18n="navWorks">أعمالي</a>
       <a href="#clients" data-smooth-nav="#clients" class="drawer-link text-3xl sm:text-4xl font-display-ar font-bold hover:text-emerald-400 transition" data-i18n="navClients">عملائي</a>
+      <a href="#testimonials" data-smooth-nav="#testimonials" class="drawer-link text-3xl sm:text-4xl font-display-ar font-bold hover:text-emerald-400 transition" data-i18n="navTestimonials">آراء العملاء</a>
       <a href="#about" data-smooth-nav="#about" class="drawer-link text-3xl sm:text-4xl font-display-ar font-bold hover:text-emerald-400 transition" data-i18n="navAbout">عني</a>
       <a href="#contact" data-smooth-nav="#contact" class="drawer-link text-3xl sm:text-4xl font-display-ar font-bold hover:text-emerald-400 transition" data-i18n="navContact">تواصل معي</a>
     </div>
@@ -878,6 +930,101 @@
             <span class="text-[11px] text-ivory/60 mt-1 tracking-wide">BAYAD AL-THALJ</span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION (Client Reviews) -->
+  <section id="testimonials" class="reveal-section relative z-10 py-20 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12 text-center lg:text-start">
+        <p class="text-xs font-bold tracking-widest text-emerald-400/80 uppercase" data-i18n="testiKicker">ماذا يقولون</p>
+        <h2 class="font-display-ar font-extrabold text-3xl sm:text-5xl text-ivory mt-2" data-i18n="testiTitle">آراء العملاء</h2>
+        <p class="text-sm sm:text-base text-ivory/65 mt-3" data-i18n="testiSub">تجارب حقيقية من عملاء اشتغلت معاهم.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- 1 -->
+        <article class="testi-card rounded-3xl p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between">
+            <span class="font-display-ar text-5xl leading-none text-ivory/25">“</span>
+            <span class="text-base tracking-[0.2em] text-emerald-300" aria-label="5 stars">★★★★★</span>
+          </div>
+          <p class="text-sm leading-relaxed text-ivory/85 flex-1" dir="ltr">A pure professional with a great attitude and communication, with an end result that exceeds expectations. We will be working together again.</p>
+          <div class="flex items-center gap-3 pt-4 border-t border-emerald-400/15">
+            <span class="testi-avatar">Z</span>
+            <div class="min-w-0">
+              <div class="font-bold text-ivory truncate">Zaid</div>
+              <div class="text-xs text-ivory/55 truncate">Health37 • Motion graphic</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="testi-card rounded-3xl p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between">
+            <span class="font-display-ar text-5xl leading-none text-ivory/25">“</span>
+            <span class="text-base tracking-[0.2em] text-emerald-300" aria-label="5 stars">★★★★★</span>
+          </div>
+          <p class="text-sm leading-relaxed text-ivory/85 flex-1">راجل محترم والله يوفقه، الشي الحلو فيه إنه بسرعة يرد ويعطيك كل التفاصيل.</p>
+          <div class="flex items-center gap-3 pt-4 border-t border-emerald-400/15">
+            <span class="testi-avatar">م</span>
+            <div class="min-w-0">
+              <div class="font-bold text-ivory truncate">مغاسل بياض الثلج الحديثة</div>
+              <div class="text-xs text-ivory/55 truncate">عميل</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="testi-card rounded-3xl p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between">
+            <span class="font-display-ar text-5xl leading-none text-ivory/25">“</span>
+            <span class="text-base tracking-[0.2em] text-emerald-300" aria-label="5 stars">★★★★★</span>
+          </div>
+          <p class="text-sm leading-relaxed text-ivory/85 flex-1">شكرًا للفيديو وللرد السريع وسرعة التسليم.</p>
+          <div class="flex items-center gap-3 pt-4 border-t border-emerald-400/15">
+            <span class="testi-avatar">و</span>
+            <div class="min-w-0">
+              <div class="font-bold text-ivory truncate">Wafaa M.</div>
+              <div class="text-xs text-ivory/55 truncate">عميل</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="testi-card rounded-3xl p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between">
+            <span class="font-display-ar text-5xl leading-none text-ivory/25">“</span>
+            <span class="text-base tracking-[0.2em] text-emerald-300" aria-label="5 stars">★★★★★</span>
+          </div>
+          <p class="text-sm leading-relaxed text-ivory/85 flex-1">متعاون، سريع في الرد، سريع في التنفيذ. أنصح بالتعامل معه.</p>
+          <div class="flex items-center gap-3 pt-4 border-t border-emerald-400/15">
+            <span class="testi-avatar">ع</span>
+            <div class="min-w-0">
+              <div class="font-bold text-ivory truncate">عبد القادر م.</div>
+              <div class="text-xs text-ivory/55 truncate">عميل</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="testi-card rounded-3xl p-6 flex flex-col gap-5">
+          <div class="flex items-start justify-between">
+            <span class="font-display-ar text-5xl leading-none text-ivory/25">“</span>
+            <span class="text-base tracking-[0.2em] text-emerald-300" aria-label="5 stars">★★★★★</span>
+          </div>
+          <p class="text-sm leading-relaxed text-ivory/85 flex-1">تم تنفيذ المشروع بنجاح! الأخ مصطفى عملي ومتميز.</p>
+          <div class="flex items-center gap-3 pt-4 border-t border-emerald-400/15">
+            <span class="testi-avatar">م</span>
+            <div class="min-w-0">
+              <div class="font-bold text-ivory truncate">عميل من مستقل</div>
+              <div class="text-xs text-ivory/55 truncate">mostaql.com</div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -1234,6 +1381,7 @@
         navHome: 'الرئيسية',
         navWorks: 'أعمالي',
         navClients: 'عملائي',
+        navTestimonials: 'آراء العملاء',
         navAbout: 'عني',
         navContact: 'تواصل معي',
         heroLine1: 'نصنع من الفكرة',
@@ -1241,6 +1389,9 @@
         heroRole: 'مصمم موشن جرافيك ومونتير فيديو',
         heroBio: 'أصمّم تجارب بصرية وموشن جرافيك 2D ومونتاج احترافي يمنح علامتك التجارية صوتًا وحضورًا لا يُنسى في السوق المصري والخليجي.',
         ctaWorks: 'استكشف أعمالي',
+        testiKicker: 'ماذا يقولون',
+        testiTitle: 'آراء العملاء',
+        testiSub: 'تجارب حقيقية من عملاء اشتغلت معاهم.',
         contactBadge: 'تواصل مباشر • متاح للمشاريع الجديدة',
         contactFastReply: 'رد سريع خلال ساعات',
         contactRegion: 'مصر والخليج العربي',
@@ -1294,6 +1445,7 @@
         navHome: 'Home',
         navWorks: 'My Work',
         navClients: 'Clients',
+        navTestimonials: 'Reviews',
         navAbout: 'About',
         navContact: 'Contact',
         heroLine1: 'Turning Ideas',
@@ -1301,6 +1453,9 @@
         heroRole: '2D Motion Graphics Designer & Video Editor',
         heroBio: 'Crafting 2D motion graphics, character animation, and sharp video edits that give your brand an unforgettable voice across Egypt and the Gulf.',
         ctaWorks: 'Explore My Work',
+        testiKicker: 'What They Say',
+        testiTitle: 'Client Reviews',
+        testiSub: 'Real experiences from clients I have worked with.',
         contactBadge: 'Direct Contact • Open for Projects',
         contactFastReply: 'Fast Reply Within Hours',
         contactRegion: 'Egypt & Gulf Region',
@@ -1884,7 +2039,7 @@
       }
 
       // Sliding Navbar Indicator Spy
-      const sections = ['hero', 'works', 'clients', 'about', 'contact'];
+      const sections = ['hero', 'works', 'clients', 'testimonials', 'about', 'contact'];
       let currentId = 'hero';
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -1957,6 +2112,17 @@
 
       window.addEventListener('scroll', handleScroll, { passive: true });
     });
+
+    /* Soft ripple on every click */
+    document.addEventListener('pointerdown', (e) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ripple = document.createElement('span');
+      ripple.className = 'click-ripple';
+      ripple.style.left = e.clientX + 'px';
+      ripple.style.top = e.clientY + 'px';
+      document.body.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    }, { passive: true });
   </script>
 </body>
 </html>
